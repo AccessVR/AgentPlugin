@@ -155,10 +155,15 @@ it before drawing a conclusion.
 - `status` is `active`, `completed` or `withdrawn`. Each row has
   `enrolled_at`, `completed_at`, and `source_group` when a Group enrolled the
   learner.
-- An Assignment is complete only when every item and debrief is done.
+- An Assignment is complete once the learner has finished every item in the
+  published Course, held the debrief after each item that has one, and held
+  the Course's closing debrief if it has one. Changes to items and debriefs
+  count only once the Course is published.
 - It doesn't show progress item by item. For that, read the Course's items with
   `get-course-tool {id}`, then look up the learner's Sessions for each
   Experience, Character or Thread in it. Guides and Assets leave no Sessions.
+  `get-course-tool` shows the draft: when `publish.has_unpublished_changes` is
+  true, learners may still be working through a different set of items.
 
 ### Changing enrollments
 
