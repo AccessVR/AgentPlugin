@@ -125,9 +125,11 @@ scenario the Persona plays. Keep one scenario's limits in the Character's
 
 - `custom_greeting_type` is `literal` (spoken word for word, the default) or
   `prompt` (an instruction to improvise a greeting).
-- It starts as a private, unpublished draft.
+- It starts as a private, unpublished draft. Nobody can start a conversation
+  on it until it is published (step 10); its preview works meanwhile.
 - A time limit needs `time_limit_enabled: true`. It is off by default, and
   `max_call_duration` (seconds, default 600) does nothing until it is on.
+  Turned on with no `max_call_duration`, the limit is 600 seconds.
 - Set recording, visibility, contact collection and surveys with
   `update-character-tool`. Read `references/settings.md` for every setting.
 - `update-character-tool` has no `goals` or `objectives` argument. Goals and
@@ -281,5 +283,6 @@ order.
    version, so after republishing a Character, republish every Thread that
    uses it.
 
-Then give the person the `share_url` from `get-character-tool` or
-`get-thread-tool`. A private record is open only to the organization's members.
+A Character or Thread that has never been published can only be previewed,
+so publish it before sharing it. Then give the person the `share_url` from
+`get-character-tool` or `get-thread-tool`. A private record is open only to the organization's members.
