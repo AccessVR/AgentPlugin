@@ -60,7 +60,9 @@ Images are refused.
 Confirm the address and how much of the site to read, then call
 `create-website-guide-tool {organization?, url, name?, crawl_depth?, crawl_page_limit?, crawl_frequency?}`.
 
-- `crawl_depth`: 0 (the default) reads the pages the site lists about itself.
+- `crawl_depth`: 0 (the default) reads the address and the pages the site lists
+  under it. Give a site's home page for the whole site, or a section's address
+  for just that section.
   Each step beyond follows links one level further. The tool's schema states
   the maximum.
 - `crawl_page_limit`: the most pages to keep. The default is also the most an
