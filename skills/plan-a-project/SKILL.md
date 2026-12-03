@@ -33,8 +33,8 @@ follow it for what to ask and how to push back.
 
 ## 1. Find or start the project
 
-- **Find one**: `list-projects-tool {organization?, status?, query?}`, where
-  `query` matches the name and `status` is `exploring`, `designing`,
+- **Find one**: `list-projects-tool {organization?, status?, search?}`, where
+  `search` matches the name and `status` is `exploring`, `designing`,
   `building` or `delivered`. Then read it (step 2).
 - **Start one** as a conversation, not a form. Don't ask for a name, an
   organization or the sections. Ask what they want to work on, and work

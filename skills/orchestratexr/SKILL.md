@@ -110,15 +110,18 @@ For Org Admins and Training Directors.
 - `organization` (id or exact name) says which organization, when the person
   manages people in more than one. Left out, it's the one they're working in.
 - A **Group** is a named set of an organization's people, such as a class or
-  cohort, that is enrolled in Courses together. `list-groups-tool {organization?, search?}`
+  cohort, that is enrolled in Courses together. Anyone in the organization can
+  be a member, whatever their role. `list-groups-tool {organization?, search?, archived?}`
   finds Groups, and `get-group-tool {id}` lists one Group's members (both run
   with `execute_read_tools`).
-- `create-group-tool {name, organization?, description?, user_ids?}` and
+- `create-group-tool {name, organization?, description?, user_ids?}`,
+  `update-group-tool {id, name?, description?, archived?}` and
   `update-group-members-tool {id, add_user_ids?, remove_user_ids?}` change
   them (run with `execute_write_tools`). Read the Group first. Restate the
   Group and each person by name, and say that a person added is enrolled at
   once in the open Courses the Group is enrolled in, which emails them.
-  Taking someone out of a Group doesn't withdraw them from any Course.
+  Taking someone out of a Group, or archiving it, doesn't withdraw anyone from
+  a Course. `archived: false` restores an archived Group.
 
 ## Before changing anything
 
