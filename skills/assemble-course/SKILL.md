@@ -59,6 +59,11 @@ version of each item, so point out any item that has never been published.
 - A debrief needs a Character: set `debrief_enabled` and
   `debrief_character_id` (from `list-characters-tool`). Do this before
   turning on a debrief after an individual item.
+- The debrief Character is given a record of what the learner did: transcripts
+  of Character and Thread items, the scores from their reports, and the scenes,
+  hotspots, answers and score of Experience items. A debrief after an item covers that item, and the closing
+  debrief covers them all. So its `conversational_context` should say how to
+  run the debrief, not describe what happened or say it can't see results.
 
 Change settings later with
 `update-course-tool {id, name?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, thumbnail_asset_id?}`.
