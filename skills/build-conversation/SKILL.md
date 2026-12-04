@@ -122,7 +122,7 @@ scenario the Persona plays. Keep one scenario's limits in the Character's
 
 ## 4. Create the Character
 
-`create-character-tool {organization?, name, replica_id, persona_id, conversational_context, custom_greeting?, custom_greeting_type?, conversation_report_type_id?, time_limit_enabled?, max_call_duration?, show_countdown?}`
+`create-character-tool {organization?, name, replica_id, persona_id, conversational_context, custom_greeting?, custom_greeting_type?, conversation_report_type_id?, time_limit_enabled?, max_call_duration?, show_countdown?, remembers_conversations?, memory_forgets_after_minutes?, memory_seeds?}`
 
 - `custom_greeting_type` is `literal` (spoken word for word, the default) or
   `prompt` (an instruction to improvise a greeting).
@@ -239,6 +239,33 @@ To let the Character end the call itself, `update-character-tool {id, can_end_co
 ends it after the last Objective. It also ends if the learner asks. These change
 the Character's draft.
 
+To have the Character remember a person from one conversation to the next,
+memory is switched on where the conversations happen:
+
+- In a Course: `update-course-tool {id, remembers_conversations: true}` (see the
+  `assemble-course` skill for changing it on one item).
+- In a Thread that repeats a Character: `update-thread-tool {id, remembers_conversations: true}`,
+  or pass it to `create-thread-tool`.
+- For conversations opened with the Character directly:
+  `update-character-tool {id, remembers_conversations: true}`, or pass it to
+  `create-character-tool`.
+
+The Character decides how it remembers, with
+`update-character-tool {id, memory_forgets_after_minutes?, memory_seeds?}` (or the same
+arguments to `create-character-tool`):
+`memory_forgets_after_minutes` is how long it remembers (null is forever), and
+`memory_seeds` are things it already remembers about everyone it talks with. Each
+Character only remembers its own conversations, previews and anonymous
+visitors are never remembered, and every one of these waits for publishing.
+
+When the scenario's story runs on its own clock ("Day 1, 9:00 AM", then "Day 3,
+morning"), give each Thread step a `story_minute` in `set-thread-characters-tool`,
+and each Course Character item one in `set-course-items-tool`. It counts minutes
+from the start of Day 1, so Day 3 at 9:00 AM is `2 * 1440 + 9 * 60 = 3420`. The
+Character is told the story's day and time, and forgets on the story's clock
+instead of real time. Describe it to the human as the day and time, never as
+minutes.
+
 ## 8. Prebrief video and attachments
 
 Read `references/prebrief-and-attachments.md` before either. A prebrief video
@@ -249,7 +276,7 @@ conversation without publishing.
 
 ## 9. Build the Thread
 
-`create-thread-tool {organization?, name, description?, conversation_report_type_id?, thumbnail_asset_id?, characters?}`.
+`create-thread-tool {organization?, name, description?, conversation_report_type_id?, thumbnail_asset_id?, remembers_conversations?, characters?}`.
 `characters` is the ordered lineup; each entry is `{character_id, ...}` with
 the slot settings in `references/settings.md`. The same Character can appear
 twice.

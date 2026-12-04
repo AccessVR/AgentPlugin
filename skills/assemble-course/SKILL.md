@@ -44,7 +44,7 @@ version of each item, so point out any item that has never been published.
 
 ## 2. Create the Course
 
-`create-course-tool {organization?, name, description?, learning_objectives?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?}`
+`create-course-tool {organization?, name, description?, learning_objectives?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, remembers_conversations?}`
 
 - Only `name` is required. Propose the rest from the conversation rather than
   asking field by field.
@@ -59,6 +59,10 @@ version of each item, so point out any item that has never been published.
 - A debrief needs a Character: set `debrief_enabled` and
   `debrief_character_id` (from `list-characters-tool`). Do this before
   turning on a debrief after an individual item.
+- `remembers_conversations: true` (**Characters Remember Conversations**) lets
+  every Character remember each person across the whole Course, such as a
+  patient the learner sees again in a later item. It's off unless you turn it
+  on. Each Character only remembers its own conversations.
 - The debrief Character is given a record of what the learner did: transcripts
   of Character and Thread items, the scores from their reports, and the scenes,
   hotspots, answers and score of Experience items. A debrief after an item covers that item, and the closing
@@ -66,20 +70,20 @@ version of each item, so point out any item that has never been published.
   run the debrief, not describe what happened or say it can't see results.
 
 Change settings later with
-`update-course-tool {id, name?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, thumbnail_asset_id?}`.
+`update-course-tool {id, name?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, thumbnail_asset_id?, remembers_conversations?}`.
 Only the fields you pass change.
 
 On a published Course, most settings reach learners the moment you save
 them: `visibility`, `self_enrollment_enabled`, the start and end dates, the
 due-date fields and `thumbnail_asset_id`. Confirm those as changes to what
-learners get now. The debrief and the learning objectives wait for
+learners get now. The debrief, memory and the learning objectives wait for
 publishing, and so does the name on the Course's own screen, though a new
 name shows in lists at once.
 
 ## 3. Set the items
 
 `set-course-items-tool {id, items, confirm_removals?}` replaces the whole list. Each entry is
-`{"type": ..., "id": ..., "gated": ..., "retry_enabled": ..., "retry_limit": ..., "debrief_enabled": ...}`,
+`{"type": ..., "id": ..., "gated": ..., "retry_enabled": ..., "retry_limit": ..., "debrief_enabled": ..., "remembers_conversations": ..., "story_minute": ...}`,
 with `type` one of `experience`, `character`, `thread`, `guide`, `asset`.
 Position comes from the order of the array.
 
@@ -90,6 +94,15 @@ Position comes from the order of the array.
   once. It's the **Allow Retries** switch in the Course editor.
 - `debrief_enabled: true` runs the Course's debrief Character right after that
   item.
+- `remembers_conversations` changes the Course's memory setting for one Character
+  or Thread item: `false` for an assessment that should start fresh, `true`
+  to remember in just this item, `null` to follow the Course.
+- `story_minute` (**Story Time**) places a Character item in the scenario's
+  story, in minutes from the start of Day 1: Day 3 at 9:00 AM is
+  `2 * 1440 + 9 * 60 = 3420`. Characters then forget on the story's clock, so
+  "two hours later" in the story stays two hours however many days pass between
+  classes. Only Character items take it; a Thread sets it on each step with
+  `set-thread-characters-tool`. Tell the human the day and time, never minutes.
 - List each item once. A list that repeats an item is refused, and so is an
   entry with a key the tool doesn't take.
 
