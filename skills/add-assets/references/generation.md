@@ -10,24 +10,38 @@ The list, get and status tools run with `execute_read_tools`.
 
 ## Generate an image, a panorama or a 360° backdrop
 
-`generate-asset-image-tool {organization?, prompt, panorama?, resolution?, aspect?, count?, source_asset_ids?}`
+`generate-asset-image-tool {organization?, prompt, model?, panorama?, resolution?, aspect?, count?, source_asset_ids?, replica_id?}`
 
+- `model` picks who makes a flat image. The tool's description lists every
+  model, what it's good for, the resolutions it offers and its price per
+  image. Leave it out for the default, `nano-banana-2`, unless the person
+  names a model or the job plays to another's strength: `gpt-image-2-5` for
+  signs, labels and other text, `nano-banana-pro` for the hardest scenes,
+  `flux-2-pro` or `seedream-4-5` when price matters most. `flux-2-pro` takes
+  no `source_asset_ids`.
 - A panorama is a wide flat image. When someone asks for a panorama, make a
   flat image at `aspect: "21:9"` and leave `panorama` out. For a panoramic
   version of an existing image, pass that image in `source_asset_ids` too.
 - `panorama: true` makes a 360° skybox for a scene backdrop, despite its
   name. Use it only when someone asks for a 360° image, a skybox or a
-  backdrop to stand inside. It always renders at 4K, the most expensive
-  tier, and at 2:1, so leave `aspect` out.
-- A flat image takes `resolution` `1K` (default and cheapest), `2K` or `4K`,
-  and `aspect` `1:1` (default), `2:3`, `3:2`, `3:4`, `4:3`, `9:16`, `16:9`
-  or `21:9` (ultra-wide).
+  backdrop to stand inside. It always renders at 4K and at 2:1, at a fixed
+  price, so leave `aspect` and `model` out.
+- A flat image takes `resolution` `1K`, `2K` or `4K`, among those its model
+  offers (`1K` by default, or the model's lowest), and `aspect` `1:1`
+  (default), `2:3`, `3:2`, `3:4`, `4:3`, `9:16`, `16:9` or `21:9`
+  (ultra-wide).
 - `count` makes 1 to 4 variations, each charged.
 - `source_asset_ids` lists up to 5 library images to base the result on. A
   360° skybox takes at most 1.
+- `replica_id` features a person: when someone wants one of their Replicas
+  in the image ("Anna explaining the exit route"), find it with
+  `list-replicas-tool` and pass its id. Its face goes along as one more
+  reference image, so it counts toward the model's limit; `flux-2-pro`
+  can't take it, and a 360° skybox can't feature one.
 
-Tokens are reserved when you call. State the count, the resolution and the
-shape (including whether it's a 360° skybox), and get a yes. "Not enough
+Tokens are reserved when you call. State the model, the count, the
+resolution, the shape (including whether it's a 360° skybox) and the price
+from the tool's description, and get a yes. "Not enough
 tokens" leaves nothing behind; tell the person and don't retry.
 
 Then `get-asset-generation-status-tool {ids}` with the returned `ids`, every
@@ -43,23 +57,40 @@ door rolling up. It can start from a library image and land on another. It
 lands in the library as a flat `video` asset (not 360°) to play on a screen in
 a scene, as a media layer, or in a Guide.
 
-`generate-asset-video-tool {organization?, prompt, model?, resolution?, duration?, aspect?, sound?, start_asset_id?, end_asset_id?}`
+`generate-asset-video-tool {organization?, prompt, model?, resolution?, duration?, aspect?, sound?, start_asset_id?, end_asset_id?, start_replica_id?, end_replica_id?}`
 
-- `model` is `kling-v3` (default), `kling-v3-turbo` or `kling-v4`.
-  `kling-v3` alone can be silent and make `4k`; `kling-v4` alone runs past
-  15 seconds, up to 30, and makes `21:9`.
-- `resolution` is `720p`, `1080p` (default) or `4k`. `duration` is whole
-  seconds, 3 to 15 (30 for `kling-v4`), default 5.
-- `aspect` is `16:9` (default), `9:16` or `1:1`. A start frame sets the shape,
-  so leave `aspect` out with one.
+- `model` is `kling-v3` (default), `kling-v3-turbo`, `kling-v4`,
+  `minimax-h3-max`, `minimax-h3-max-turbo` or `gemini-omni-flash`. Choose by
+  what the person needs:
+  - Sound they choose to have or not: `kling-v3`, the only model that offers
+    both.
+  - Sound at a lower price: `gemini-omni-flash` (16:9 or 9:16 only).
+  - Longer than 15 seconds: `kling-v4`, up to 30.
+  - A cheap draft to try a prompt: `minimax-h3-max-turbo`. The `minimax`
+    models are always silent.
+  - `4k`: `kling-v3` or `gemini-omni-flash`.
+- `resolution` is `720p`, `1080p` (default) or `4k`; the `minimax` models
+  take `768p` instead of `720p`. `duration` is whole seconds, 3 to 15 (30 for
+  `kling-v4`), default 5.
+- `aspect` is `16:9` (default), `9:16` or `1:1`; `kling-v4` and the
+  `minimax` models also take `21:9`, the `minimax` models `4:3` and `3:4`,
+  and `gemini-omni-flash` only `16:9` or `9:16`. A start frame sets the
+  shape, so leave `aspect` out with one, except for `gemini-omni-flash`,
+  which still uses it.
 - `start_asset_id` and `end_asset_id` are library images. An end frame needs
   a start frame, and `kling-v3-turbo` doesn't take one.
+- To feature one of their Replicas, pass `start_replica_id` (or
+  `end_replica_id`) instead: the video starts (or ends) on that Replica's
+  face. Describe what the person does in the prompt. With an end frame,
+  `gemini-omni-flash` makes at most 10 seconds.
 - The prompt describes what happens: the subject, the action, how the camera
   moves, the light and the sound.
 
 The price is known before it starts, from the model, resolution, sound and
-length. A 10-second 1080p `kling-v3` video with sound is 48 tokens; a
-30-second `kling-v4` at 1080p is 202. State the
+length. A 10-second 1080p `kling-v3` video with sound is 48 tokens, a
+10-second 1080p `gemini-omni-flash` is 36, a 10-second 768p
+`minimax-h3-max-turbo` is 12, and a 30-second `kling-v4` at 1080p is 202.
+State the
 model, resolution, length, sound and the token cost, and get a yes. If you
 don't know the cost, call once the person has agreed to the settings, and
 report the `tokens_reserved` it returns.
