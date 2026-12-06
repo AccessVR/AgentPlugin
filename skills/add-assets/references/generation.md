@@ -110,7 +110,9 @@ narrated intro, spoken instructions. It lands in the library as an `audio`
 asset.
 
 1. Pick the Voice with `list-voices-tool {search?}`. Only a ready, active
-   Voice is accepted.
+   Voice is accepted, and it must be a stock Voice or one the organization
+   the audio lands in holds. A Voice from another of the person's
+   organizations is refused; it can't be used there.
 2. Agree the script (up to 5,000 characters) and the Voice. Tags such as
    `[whispers]` or `[excited]` direct the reading.
 3. It costs about 6 tokens per 1,000 characters of the script, and at least

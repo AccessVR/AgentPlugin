@@ -132,7 +132,8 @@ rather than polling for a long time in silence.
 ## When processing fails
 
 A failed asset can't be edited or published, and blocks publishing any
-Experience that uses it. `state_message` gives the reason when there is one.
+Experience that uses it. `failure_reason` says why processing failed, and
+`state_message` why a generation did, when either is known.
 
 1. Name the asset and ask before retrying. `retry-asset-processing-tool {id}`
    (write) runs processing again from the file already uploaded. It spends no
@@ -182,9 +183,11 @@ removed from the draft but still in the published version isn't matched.
 ## Recycle and restore
 
 `delete-asset-tool {id, force?}` first checks everything that can use an
-asset: Experiences, Characters, Threads, Courses, Guides, Packages, Replicas,
-Documents, Projects, attachments, organization branding and marketplace
-Products. It refuses with the list of places still using the asset.
+asset: Experiences, Characters, Threads, Courses, Guides, Packages, Replicas
+and Voices (including what they were trained or cloned from), Documents,
+Projects, attachments, organization branding and marketplace Products. A
+published Experience, Guide or Course counts even after its draft stopped
+using the asset. It refuses with the list of places still using the asset.
 Places the person can't see are counted, not named. Pass `force: true` only
 after restating that list and getting a yes: those places lose the media.
 `restore-asset-tool {id}` brings a recycled asset back.
