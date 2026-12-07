@@ -83,7 +83,7 @@ name shows in lists at once.
 ## 3. Set the items
 
 `set-course-items-tool {id, items, confirm_removals?}` replaces the whole list. Each entry is
-`{"type": ..., "id": ..., "gated": ..., "retry_enabled": ..., "retry_limit": ..., "debrief_enabled": ..., "remembers_conversations": ..., "story_minute": ...}`,
+`{"type": ..., "id": ..., "gated": ..., "retry_enabled": ..., "retry_limit": ..., "debrief_enabled": ..., "remembers_conversations": ..., "story_minute": ..., "recalls_direct_conversations": ...}`,
 with `type` one of `experience`, `character`, `thread`, `guide`, `asset`.
 Position comes from the order of the array.
 
@@ -103,6 +103,13 @@ Position comes from the order of the array.
   "two hours later" in the story stays two hours however many days pass between
   classes. Only Character items take it; a Thread sets it on each step with
   `set-thread-characters-tool`. Tell the human the day and time, never minutes.
+- `recalls_direct_conversations: true` (**Include Direct Conversations**) lets
+  a Character item's Character also recall what it learned about each person
+  in conversations they opened with it directly, as long as the item is
+  remembered. It can't change those memories, and what it learns in the Course
+  stays in the Course. Only Character items take it; a Thread sets it on each
+  step with `set-thread-characters-tool`. Leave it off where the scenario has
+  the Character meeting the person for the first time.
 - List each item once. A list that repeats an item is refused, and so is an
   entry with a key the tool doesn't take.
 

@@ -258,6 +258,14 @@ arguments to `create-character-tool`):
 Character only remembers its own conversations, previews and anonymous
 visitors are never remembered, and every one of these waits for publishing.
 
+A Course or Thread keeps its own memory apart from the person's direct
+conversations with the Character. To let one Thread step's Character also
+recall what it learned in those, set `recalls_direct_conversations: true` on
+that step in `set-thread-characters-tool` (a Course Character item takes the
+same key in `set-course-items-tool`). It reads them and never changes them.
+Leave it off where the scenario has the Character meeting the person for the
+first time.
+
 When the scenario's story runs on its own clock ("Day 1, 9:00 AM", then "Day 3,
 morning"), give each Thread step a `story_minute` in `set-thread-characters-tool`,
 and each Course Character item one in `set-course-items-tool`. It counts minutes
