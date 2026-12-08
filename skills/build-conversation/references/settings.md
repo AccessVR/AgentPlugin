@@ -12,25 +12,25 @@ Set with `update-character-tool {id}` plus only the fields that change.
 
 | Argument | What it does | Values | Applies |
 | --- | --- | --- | --- |
-| `name`, `description` | Gallery name and card text. | text | at once |
+| `name`, `description` | Gallery name and card text. | text | on publish |
 | `tags` | The whole tag list, by name. Replaces the tags it had; a new name creates the tag, and an empty list removes them all. `create-character-tool` takes it too. | list of names | at once |
 | `conversational_context` | The scenario the Persona is given for every conversation with this Character. | text | on publish |
 | `custom_greeting` | The opening line. | text, or null for none | on publish |
 | `custom_greeting_type` | `literal` speaks the greeting word for word. `prompt` treats it as an instruction to improvise a fresh greeting each time. | `literal`, `prompt` | on publish |
 | `wait_for_participant_to_greet` | Stay silent until the learner speaks first. | true, false | on publish |
 | `persona_demeanor_key` | Conversational manner. `standard` runs the Persona as configured. `reticent` is guarded, so the learner must draw them out. `assertive` drives hard and resists being derailed. `reflective` asks structured questions and gives thinking time. | `standard`, `reticent`, `assertive`, `reflective` | on publish |
-| `time_limit_enabled` | End each conversation once `max_call_duration` runs out. Off by default. | true, false | at once |
-| `max_call_duration` | Time limit for one conversation, in seconds. Does nothing while `time_limit_enabled` is off. | 60 or more | at once |
-| `show_countdown` | Show the learner a countdown clock. Only appears while `time_limit_enabled` is on. | true, false | at once |
-| `enable_recording` | Record conversations. | true, false | at once |
+| `time_limit_enabled` | End each conversation once `max_call_duration` runs out. Off by default. | true, false | on publish |
+| `max_call_duration` | Time limit for one conversation, in seconds. Does nothing while `time_limit_enabled` is off. | 60 or more | on publish |
+| `show_countdown` | Show the learner a countdown clock. Only appears while `time_limit_enabled` is on. | true, false | on publish |
+| `enable_recording` | Record conversations. | true, false | on publish |
 | `visibility` | Who can run it. `private` (the default) is the organization's members only. `unlisted` is anyone with the link, including people without an account. `secret` is a list of email addresses. Only OrchestrateXR support staff can make one `public`. | `private`, `unlisted`, `secret` | at once |
 | `is_active` | Whether the Character can be used at all. | true, false | at once |
 | `replica_id`, `persona_id` | Swap the Replica or the Persona. | ids | on publish |
 | `background_asset_id` | An image Asset shown behind the Replica. Null goes back to the Replica's own backdrop. A Phoenix 4.5 Replica always shows its own backdrop, so set this only on a Character with a Phoenix 4 Replica. | image Asset id, or null | on publish |
-| `conversation_report_type_id` | The Report Type that scores each conversation. Null removes it. | Report Type id, or null | at once |
+| `conversation_report_type_id` | The Report Type that scores each conversation. Null removes it. | Report Type id, or null | on publish |
 | `document_retrieval_strategy` | Trade-off when searching the Character's knowledge. | `speed`, `balanced`, `quality` | on publish |
-| `prebrief_enabled`, `prebriefing_content`, `prebriefing_video_asset_id` | A screen shown before the conversation: HTML content, a video Asset, or both. | true/false, HTML, video Asset id | at once |
-| `survey_url`, `survey_description`, `survey_button_text` | A link to an outside survey offered after the conversation. | URL, text | at once |
+| `prebrief_enabled`, `prebriefing_content`, `prebriefing_video_asset_id` | A screen shown before the conversation: HTML content, a video Asset, or both. | true/false, HTML, video Asset id | on publish |
+| `survey_url`, `survey_description`, `survey_button_text` | A link to an outside survey offered after the conversation. | URL, text | on publish |
 | `allows_subscriber_duplicates` | Let organizations that subscribe to this Character copy it. | true, false | at once |
 | `can_end_conversation` | Let the Character say goodbye and end the conversation itself, including when the learner asks to stop. | true, false | on publish |
 | `end_conversation_when` | When to end it, in plain words. Only used while `can_end_conversation` is on. | text, or null | on publish |
@@ -48,7 +48,10 @@ OrchestrateXR account.
 | `contact_send_reports` | Email the conversation report to the address they gave. |
 | `contact_webhook_enabled`, `contact_webhook_url` | Post the collected email to a URL. A Character with the webhook on and no URL can't be published. |
 
-These apply at once, without publishing.
+On a Character, asking for contact details (`contact_collection_enabled`,
+`contact_collection_required`) waits for publish. Where the details and
+reports go (`contact_send_reports`, `contact_webhook_enabled`,
+`contact_webhook_url`) applies at once.
 
 `participant_absent_timeout` can be read on `get-character-tool` but only
 OrchestrateXR support can change it.
