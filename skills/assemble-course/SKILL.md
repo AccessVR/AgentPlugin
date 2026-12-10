@@ -44,7 +44,7 @@ version of each item, so point out any item that has never been published.
 
 ## 2. Create the Course
 
-`create-course-tool {organization?, name, description?, learning_objectives?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, remembers_conversations?}`
+`create-course-tool {organization?, name, description?, learning_objectives?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, debrief_remembers_conversations?, debrief_recalls_direct_conversations?}`
 
 - Only `name` is required. Propose the rest from the conversation rather than
   asking field by field.
@@ -59,10 +59,16 @@ version of each item, so point out any item that has never been published.
 - A debrief needs a Character: set `debrief_enabled` and
   `debrief_character_id` (from `list-characters-tool`). Do this before
   turning on a debrief after an individual item.
-- `remembers_conversations: true` (**Characters Remember Conversations**) lets
-  every Character remember each person across the whole Course, such as a
-  patient the learner sees again in a later item. It's off unless you turn it
-  on. Each Character only remembers its own conversations.
+- Memory is set on each Character where it's entered, never for the whole
+  Course: on each Character item in `set-course-items-tool` (below), and here
+  for the debrief Character. `debrief_remembers_conversations: true`
+  (**Debrief Character Remembers Conversations**) lets the debrief Character
+  remember its debriefs with each person across the Course, so a later debrief
+  can pick up what an earlier one covered.
+  `debrief_recalls_direct_conversations: true` (**Include Direct
+  Conversations**, under **Debrief**) lets it also recall what it learned about
+  each person in conversations they opened with it directly, as long as its
+  debriefs are remembered. Both are off unless you turn them on.
 - The debrief Character is given a record of what the learner did: transcripts
   of Character and Thread items, the scores from their reports, and the scenes,
   hotspots, answers and score of Experience items. A debrief after an item covers that item, and the closing
@@ -70,13 +76,13 @@ version of each item, so point out any item that has never been published.
   run the debrief, not describe what happened or say it can't see results.
 
 Change settings later with
-`update-course-tool {id, name?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, thumbnail_asset_id?, remembers_conversations?}`.
+`update-course-tool {id, name?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, debrief_remembers_conversations?, debrief_recalls_direct_conversations?, thumbnail_asset_id?}`.
 Only the fields you pass change.
 
 On a published Course, most settings reach learners the moment you save
 them: `visibility`, `self_enrollment_enabled`, the start and end dates, the
 due-date fields and `thumbnail_asset_id`. Confirm those as changes to what
-learners get now. The debrief, memory and the learning objectives wait for
+learners get now. The debrief and the learning objectives wait for
 publishing, and so does the name on the Course's own screen, though a new
 name shows in lists at once.
 
@@ -94,9 +100,13 @@ Position comes from the order of the array.
   once. It's the **Allow Retries** switch in the Course editor.
 - `debrief_enabled: true` runs the Course's debrief Character right after that
   item.
-- `remembers_conversations` changes the Course's memory setting for one Character
-  or Thread item: `false` for an assessment that should start fresh, `true`
-  to remember in just this item, `null` to follow the Course.
+- `remembers_conversations: true` (**Remember Conversations**) lets a Character
+  item's Character remember each person across the whole Course, such as a
+  patient the learner sees again in a later item. Set it on every item of the
+  Character that should share the memory, and leave it off for an assessment
+  that should start fresh. Each Character only remembers its own
+  conversations. Only Character items take it; a Thread sets it on each step
+  with `set-thread-characters-tool`.
 - `story_minute` (**Story Time**) places a Character item in the scenario's
   story, in minutes from the start of Day 1: Day 3 at 9:00 AM is
   `2 * 1440 + 9 * 60 = 3420`. Characters then forget on the story's clock, so

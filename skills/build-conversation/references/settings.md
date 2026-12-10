@@ -114,6 +114,7 @@ Each entry in the `characters` list of `create-thread-tool` or
 | `show_prebrief` | Show this Character's own prebrief, if it has one. | on |
 | `show_survey` | Offer this Character's own survey. Only the last slot can use it. | off |
 | `time_limit_enabled`, `max_call_duration`, `show_countdown` | A time limit for this slot, in seconds, and whether the learner sees a countdown. Each one left out uses the Character's own setting, and `max_call_duration` only applies while the time limit is on. | the Character's |
+| `remembers_conversations` | **Remember Conversations**: the Character remembers its conversations with the person for the rest of the run, or across the Course when the Thread runs inside one. Turn it on for every step of a Character that should share the memory. | off |
 | `story_minute` | **Story Time**: when in the scenario's story this conversation happens, in minutes from the start of Day 1 (Day 3 at 9:00 AM is 3420). The Character is told the day and time, and forgets on the story's clock. `null` clears it. | not set |
 | `recalls_direct_conversations` | **Include Direct Conversations**: when this step is remembered, the Character also recalls what it learned about the person in conversations they opened with it directly. It never changes those memories. | off |
 

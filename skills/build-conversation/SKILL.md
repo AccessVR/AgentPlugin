@@ -242,12 +242,14 @@ ends it after the last Objective. It also ends if the learner asks. These change
 the Character's draft.
 
 To have the Character remember a person from one conversation to the next,
-memory is switched on where the conversations happen:
+memory is switched on where the Character is entered, one entry at a time:
 
-- In a Course: `update-course-tool {id, remembers_conversations: true}` (see the
-  `assemble-course` skill for changing it on one item).
-- In a Thread that repeats a Character: `update-thread-tool {id, remembers_conversations: true}`,
-  or pass it to `create-thread-tool`.
+- In a Course: `remembers_conversations: true` on the Character's item in
+  `set-course-items-tool`, and `update-course-tool {id, debrief_remembers_conversations: true}`
+  for the debrief Character (see the `assemble-course` skill).
+- In a Thread that repeats a Character: `remembers_conversations: true` on each
+  of its steps in `set-thread-characters-tool`, or in the `characters` list of
+  `create-thread-tool`.
 - For conversations opened with the Character directly:
   `update-character-tool {id, remembers_conversations: true}`, or pass it to
   `create-character-tool`.
@@ -264,7 +266,9 @@ A Course or Thread keeps its own memory apart from the person's direct
 conversations with the Character. To let one Thread step's Character also
 recall what it learned in those, set `recalls_direct_conversations: true` on
 that step in `set-thread-characters-tool` (a Course Character item takes the
-same key in `set-course-items-tool`). It reads them and never changes them.
+same key in `set-course-items-tool`, and a Course's debrief Character takes
+`debrief_recalls_direct_conversations` in `update-course-tool`). It reads them
+and never changes them.
 Leave it off where the scenario has the Character meeting the person for the
 first time.
 
@@ -286,7 +290,7 @@ conversation without publishing.
 
 ## 9. Build the Thread
 
-`create-thread-tool {organization?, name, description?, conversation_report_type_id?, thumbnail_asset_id?, remembers_conversations?, characters?}`.
+`create-thread-tool {organization?, name, description?, conversation_report_type_id?, thumbnail_asset_id?, characters?}`.
 `characters` is the ordered lineup; each entry is `{character_id, ...}` with
 the slot settings in `references/settings.md`. The same Character can appear
 twice.
