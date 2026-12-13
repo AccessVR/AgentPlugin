@@ -38,8 +38,9 @@ execute_read_tools. Every other tool runs with execute_write_tools.
   wait for publish-character-tool, and so do its name, recording, time limit,
   report type, prebrief, survey and contact collection. A few settings apply
   at once: visibility, whether it's active, tags, and where contact details
-  are sent. Thread settings mostly apply at once. `references/settings.md`
-  marks which is which.
+  are sent. A Thread works the same way: its settings wait for
+  publish-thread-tool, except visibility, tags and where contact details are
+  sent. `references/settings.md` marks which is which.
 - **Links.** Share only URLs a tool returned: `url` to work on a record,
   `share_url` to send it. Never build one from an id.
 - **Someone else's Character or Thread.** When the person's organization
@@ -323,7 +324,9 @@ order.
 4. Thread: `publish-thread-tool {id}`. It is refused until every Character in
    the lineup is published. Publishing pins each Character's current published
    version, so after republishing a Character, republish every Thread that
-   uses it.
+   uses it to carry the new conversation into the Thread. A Character's
+   settings, such as recording, the time limit and its Report Type, reach its
+   Threads from its own publish without that.
 
 A Character or Thread that has never been published can only be previewed,
 so publish it before sharing it. Then give the person the `share_url` from

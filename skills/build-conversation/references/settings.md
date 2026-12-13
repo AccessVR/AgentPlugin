@@ -61,17 +61,21 @@ OrchestrateXR support can change it.
 Set with `update-thread-tool {id}` plus the fields that change. The lineup is not set here; use
 `set-thread-characters-tool`.
 
-Every Thread setting applies at once, without publishing. Only the lineup and
-its slot settings wait for `publish-thread-tool`.
+Thread settings change the draft and reach learners when the Thread is
+published with `publish-thread-tool`, like the lineup and its slot settings. A
+few apply at once.
 
-| Argument | What it does |
-| --- | --- |
-| `name`, `description`, `visibility`, `tags` | As for a Character. `create-thread-tool` takes `tags` too. |
-| `conversation_report_type_id` | The Report Type that scores the whole run. Null removes it. |
-| `prebrief_enabled`, `prebriefing_content`, `prebriefing_video_asset_id` | A prebrief shown before the first conversation. If a Character in the lineup has its own prebrief, both show, the Thread's first. |
-| `survey_enabled`, `survey_url`, `survey_description`, `survey_button_text` | The end-of-Thread survey. |
-| `contact_collection_enabled`, `contact_collection_required`, `contact_send_reports`, `contact_webhook_enabled`, `contact_webhook_url` | Contact collection, as for a Character. |
-| `allows_subscriber_duplicates` | As for a Character. |
+| Argument | What it does | Applies |
+| --- | --- | --- |
+| `name`, `description` | As for a Character. | on publish |
+| `visibility`, `tags` | As for a Character. `create-thread-tool` takes `tags` too. | at once |
+| `thumbnail_asset_id` | The image on the Thread's card. Null shows the first Character's Replica. | on publish |
+| `conversation_report_type_id` | The Report Type that scores the whole run. Null removes it. A run keeps the one it started with. | on publish |
+| `prebrief_enabled`, `prebriefing_content`, `prebriefing_video_asset_id` | A prebrief shown before the first conversation. If a Character in the lineup has its own prebrief, both show, the Thread's first. | on publish |
+| `survey_enabled`, `survey_url`, `survey_description`, `survey_button_text` | The end-of-Thread survey. | on publish |
+| `contact_collection_enabled`, `contact_collection_required` | Contact collection, as for a Character. | on publish |
+| `contact_send_reports`, `contact_webhook_enabled`, `contact_webhook_url` | Where contact details and reports are sent, as for a Character. | at once |
+| `allows_subscriber_duplicates` | As for a Character. | at once |
 
 The demo settings on `update-thread-tool` are for OrchestrateXR support only.
 
