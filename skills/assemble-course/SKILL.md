@@ -79,12 +79,11 @@ Change settings later with
 `update-course-tool {id, name?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, debrief_remembers_conversations?, debrief_recalls_direct_conversations?, thumbnail_asset_id?}`.
 Only the fields you pass change.
 
-On a published Course, most settings reach learners the moment you save
-them: `visibility`, `self_enrollment_enabled`, the start and end dates, the
-due-date fields and `thumbnail_asset_id`. Confirm those as changes to what
-learners get now. The debrief and the learning objectives wait for
-publishing, and so does the name on the Course's own screen, though a new
-name shows in lists at once.
+On a published Course, every setting waits for publishing except
+`visibility`, which reaches learners the moment you save it. Confirm a
+visibility change as a change to who can reach the Course now. A changed due
+date reaches enrolled learners, their reminders included, once the Course is
+published.
 
 ## 3. Set the items
 
@@ -134,20 +133,21 @@ tool takes. Edit that list and send all of it back.
 - An item already in the Course keeps any setting its entry leaves out, so
   `{"type": ..., "id": ...}` alone moves it without changing how it behaves.
   Name a setting only to change it.
-- **Removing an item permanently deletes every learner's completion record
-  for it.** A list that leaves items out is refused, with nothing changed. The
-  refusal names each item and how many completion records it holds, and gives
-  the `confirm_removals` value to send. Tell the person which items would be
-  removed and that learners' progress on them will be lost, and get a yes for
-  that specifically. Then send the same `items` with that `confirm_removals`.
+- **Removing an item takes it out of every learner's Course once you
+  publish.** Until then learners keep working through it. Their completion
+  records are kept, and adding the same item back restores them. A list that
+  leaves items out is refused, with nothing changed. The refusal names each
+  item and how many completion records it holds, and gives the
+  `confirm_removals` value to send. Tell the person which items would be
+  removed, and get a yes for that specifically. Then send the same `items` with that `confirm_removals`.
   A confirmation that names an item the list keeps is refused too.
   Reordering and changing settings keep learners' progress.
 - Relay the `warnings` the response returns.
 
 ## 4. Publish
 
-`publish-course-tool {id}` makes the current items, debrief, name and
-learning objectives what learners get. Until then, learners keep the
+`publish-course-tool {id}` makes the current items and settings what learners
+get. Until then, learners keep the
 published order, gating and retry settings, so a change to them doesn't lock
 or unlock anything for a learner yet. An unpublished Course shows learners
 nothing. Publishing a Course with no
