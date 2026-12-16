@@ -44,7 +44,7 @@ version of each item, so point out any item that has never been published.
 
 ## 2. Create the Course
 
-`create-course-tool {organization?, name, description?, learning_objectives?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, debrief_remembers_conversations?, debrief_recalls_direct_conversations?}`
+`create-course-tool {organization?, name, description?, learning_objectives?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, debrief_remembers_conversations?, debrief_recalls_direct_conversations?, daily_call_enabled?, daily_call_character_id?, daily_call_remembers_conversations?, daily_call_recalls_direct_conversations?, language?}`
 
 - Only `name` is required. Propose the rest from the conversation rather than
   asking field by field.
@@ -69,14 +69,41 @@ version of each item, so point out any item that has never been published.
   Conversations**, under **Debrief**) lets it also recall what it learned about
   each person in conversations they opened with it directly, as long as its
   debriefs are remembered. Both are off unless you turn them on.
+- A daily call gives everyone enrolled one call a day with a Character, beside
+  the Course's items: set `daily_call_enabled` and `daily_call_character_id`
+  (**Daily Call Enabled**, **Daily Call Character**). It's for practice that
+  works better a little every day. Learners find it on their **Daily Call**
+  screen. It never counts toward finishing the Course, it stays after the
+  Course is finished, and it runs in the Course's `language` when one is set.
+  `daily_call_remembers_conversations: true` lets the Character remember each
+  person from one call to the next, in the one memory it shares with its own
+  Character items in the Course, and
+  `daily_call_recalls_direct_conversations: true` adds what it learned in
+  conversations opened with it directly. Before each call the Character is
+  given the record of what the learner has done in the Course so far, and a
+  Course with a debrief gives the debrief Character these calls. Say so to the
+  human, since learners are told too.
+- `language` (**Language**) holds every conversation the Course launches to
+  one spoken language, as a code such as `es`, `fr` or `it`, and takes the
+  language choice out of the launch window. Set it on a language Course. Leave
+  it out to let each learner choose, or to leave it to a Character that sets
+  a `language` of its own. The Course's debrief is the exception: it
+  starts in the learner's own primary language, from their profile. Setting
+  `language` translates nothing, so write each Character's Persona, greeting
+  and `conversational_context` in the language it will speak.
+- In a language Course for beginners, turn on `tap_to_send` on the Characters
+  learners practise with (`update-character-tool`, then
+  `publish-character-tool`). Each then waits for the learner to tap to send
+  before it answers, so a long pause doesn't end their turn. Leave it off on
+  the debrief Character, which speaks the learner's own language.
 - The debrief Character is given a record of what the learner did: transcripts
   of Character and Thread items, the scores from their reports, and the scenes,
-  hotspots, answers and score of Experience items. A debrief after an item covers that item, and the closing
-  debrief covers them all. So its `conversational_context` should say how to
+  hotspots, answers and score of Experience items. A debrief part way through covers the items finished since
+  the learner's last debrief, and the closing debrief covers them all. So its `conversational_context` should say how to
   run the debrief, not describe what happened or say it can't see results.
 
 Change settings later with
-`update-course-tool {id, name?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, debrief_remembers_conversations?, debrief_recalls_direct_conversations?, thumbnail_asset_id?}`.
+`update-course-tool {id, name?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, debrief_remembers_conversations?, debrief_recalls_direct_conversations?, daily_call_enabled?, daily_call_character_id?, daily_call_remembers_conversations?, daily_call_recalls_direct_conversations?, language?, thumbnail_asset_id?}`.
 Only the fields you pass change.
 
 On a published Course, every setting waits for publishing except

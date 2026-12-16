@@ -156,8 +156,8 @@ it before drawing a conclusion.
   `enrolled_at`, `completed_at`, and `source_group` when a Group enrolled the
   learner.
 - An Assignment is complete once the learner has finished every item in the
-  published Course, held the debrief after each item that has one, and held
-  the Course's closing debrief if it has one. Changes to items and debriefs
+  published Course and held the Course's closing debrief if it has one, which
+  also settles any item debrief they skipped. Changes to items and debriefs
   count only once the Course is published.
 - It doesn't show progress item by item. For that, read the Course's items with
   `get-course-tool {id}`, then look up the learner's Sessions for each

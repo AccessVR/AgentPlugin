@@ -18,6 +18,8 @@ Set with `update-character-tool {id}` plus only the fields that change.
 | `custom_greeting` | The opening line. | text, or null for none | on publish |
 | `custom_greeting_type` | `literal` speaks the greeting word for word. `prompt` treats it as an instruction to improvise a fresh greeting each time. | `literal`, `prompt` | on publish |
 | `wait_for_participant_to_greet` | Stay silent until the learner speaks first. | true, false | on publish |
+| `language` | The language the Character always speaks. Whoever starts a conversation with it gets no language choice. Inside a Course that sets its own language, the Course's applies. | a language code such as `es`, or null to let each participant choose | on publish |
+| `tap_to_send` | The learner taps to speak and taps again to send, and the Character waits for the second tap before it answers, however long they pause. Turn it on for a Character a beginner practises a language with, and leave it off for a coach or debrief Character speaking the learner's own language. The learner's words reach the Character as text, so a recording holds the Character's side only. | true, false | on publish |
 | `persona_demeanor_key` | Conversational manner. `standard` runs the Persona as configured. `reticent` is guarded, so the learner must draw them out. `assertive` drives hard and resists being derailed. `reflective` asks structured questions and gives thinking time. | `standard`, `reticent`, `assertive`, `reflective` | on publish |
 | `time_limit_enabled` | End each conversation once `max_call_duration` runs out. Off by default. | true, false | on publish |
 | `max_call_duration` | Time limit for one conversation, in seconds. Does nothing while `time_limit_enabled` is off. | 60 or more | on publish |
