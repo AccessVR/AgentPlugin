@@ -133,12 +133,14 @@ Position comes from the order of the array.
   that should start fresh. Each Character only remembers its own
   conversations. Only Character items take it; a Thread sets it on each step
   with `set-thread-characters-tool`.
-- `story_minute` (**Story Time**) places a Character item in the scenario's
-  story, in minutes from the start of Day 1: Day 3 at 9:00 AM is
-  `2 * 1440 + 9 * 60 = 3420`. Characters then forget on the story's clock, so
-  "two hours later" in the story stays two hours however many days pass between
-  classes. Only Character items take it; a Thread sets it on each step with
-  `set-thread-characters-tool`. Tell the human the day and time, never minutes.
+- `story_minute` (**Clock** set to **Story time**, with its **Day and Time**)
+  places a Character item in the scenario's story, in minutes from the start
+  of Day 1: Day 3 at 9:00 AM is `2 * 1440 + 9 * 60 = 3420`. Characters then
+  forget on the story's clock, so "two hours later" in the story stays two
+  hours however many days pass between classes. `null` puts the item back on
+  **Real time**. Only Character items take it; a Thread sets it on each step
+  with `set-thread-characters-tool`. Tell the human the day and time, never
+  minutes.
 - `recalls_direct_conversations: true` (**Include Direct Conversations**) lets
   a Character item's Character also recall what it learned about each person
   in conversations they opened with it directly, as long as the item is
