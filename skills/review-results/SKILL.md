@@ -21,8 +21,8 @@ see their own results. Say so instead of searching further.
 ## Where results live
 
 - **Session**: one run of an Experience, Character or Thread, with the
-  learner, `attempt_number`, `score`, `started_at`, `completed_at` and
-  `exited_at`. Its detail holds the written reports, a PDF link, and the
+  learner, `attempt_number`, `score`, `started_at`, `completed_at`,
+  `exited_at` and `cancelled_at`. Its detail holds the written reports, a PDF link, and the
   Goals reached.
 - **Conversation**: the transcript of one conversation with a Character, and
   the Goals reached in it.
@@ -55,7 +55,7 @@ filtering by the content they took.
 
 - Resolve the content first with `list-experiences-tool {search}`,
   `list-threads-tool {search}` or `list-characters-tool {search}`.
-- `status` is `completed`, `in-progress` or `exited` (left before finishing).
+- `status` is `completed`, `in-progress`, `exited` (left before finishing) or `cancelled` (a Thread run stopped between its conversations).
 - `learner_id` takes one id or a comma-separated list.
 - Results come newest first, up to 100 a page. Follow `next_cursor` while
   `has_more` is true.
