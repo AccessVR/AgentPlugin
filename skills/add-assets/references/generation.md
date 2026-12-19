@@ -131,9 +131,10 @@ To play it in an Experience, add it to a scene as an audio layer with
 
 ## Generate a Replica video
 
-1. Pick the Replica with `list-replicas-tool {search?}`, or use the Replica
-   on `get-character-tool {id}` to have a Character deliver it. Pick a Voice,
-   if needed, with `list-voices-tool {search?}`.
+1. Pick the Replica with `list-replicas-tool {search?}`, matching its
+   `description` (how it looks and where it's standing) to the video, or
+   use the Replica on `get-character-tool {id}` to have a Character deliver
+   it. Pick a Voice, if needed, with `list-voices-tool {search?}`.
 2. Agree the script (up to 5,000 characters), the Replica and the voice. The
    script is read in the Replica's linked Voice when it has one, otherwise in
    its own voice. `voice_id` picks another Voice; `use_replica_voice: true`

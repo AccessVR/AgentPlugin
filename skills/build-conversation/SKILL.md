@@ -59,12 +59,17 @@ duplicate tools and what a copy keeps and leaves behind.
 ## 2. Pick a Replica
 
 `list-replicas-tool {search?, sex?, age_group?, ethnicity?}` lists stock
-Replicas and your organization's own. `get-replica-tool {id}` shows its training
-status and thumbnails. A Replica still being prepared can be put on a Character,
-but the Character can't be published until it's ready.
+Replicas and your organization's own. Each one's `description` says what it
+looks like on screen: age, hair, clothing and the setting behind it. Choose a
+face whose clothing and setting fit the scenario, not only its demographics,
+and `search` matches words in the description ("scrubs clinic"). When a
+Replica has no description yet, look at its `thumbnail_url` before choosing
+it. `get-replica-tool {id}` shows its training status and thumbnails. A
+Replica still being prepared can be put on a Character, but the Character
+can't be published until it's ready.
 
-`update-replica-tool {id, name?, sex?, age_group?, ethnicity?, weight_class?, tags?}`
-corrects a Replica's name or characteristics, or retags it. Only its creator
+`update-replica-tool {id, name?, description?, sex?, age_group?, ethnicity?, weight_class?, tags?}`
+corrects a Replica's name, description or characteristics, or retags it. Only its creator
 and the Training Directors and Org Admins of the organization that owns it can;
 stock Replicas belong to OrchestrateXR. A Replica's Voice is the voice its
 training clips were recorded in, and doesn't change how a Character sounds.
