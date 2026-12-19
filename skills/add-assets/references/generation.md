@@ -8,7 +8,7 @@ for people who manage the organization.
 Every generate tool takes `organization` and runs with `execute_write_tools`.
 The list, get and status tools run with `execute_read_tools`.
 
-## Generate an image, a panorama or a 360° backdrop
+## Generate an image, a panorama or a 360° skybox
 
 `generate-asset-image-tool {organization?, prompt, model?, panorama?, resolution?, aspect?, count?, source_asset_ids?, replica_id?}`
 
@@ -20,9 +20,11 @@ The list, get and status tools run with `execute_read_tools`.
   `flux-2-pro` or `seedream-4-5` when price matters most. `flux-2-pro` takes
   no `source_asset_ids`.
 - A panorama is a wide flat image. When someone asks for a panorama, make a
-  flat image at `aspect: "21:9"` and leave `panorama` out. For a panoramic
-  version of an existing image, pass that image in `source_asset_ids` too.
-- `panorama: true` makes a 360° skybox for a scene backdrop, despite its
+  flat image at `aspect: "21:9"` and leave `panorama` out. It wraps around
+  the learner as a scene's media, or on a panorama media layer (see the
+  `build-experience` skill). For a panoramic version of an existing image,
+  pass that image in `source_asset_ids` too.
+- `panorama: true` makes a 360° image for a scene skybox, despite its
   name. Use it only when someone asks for a 360° image, a skybox or a
   backdrop to stand inside. It always renders at 4K and at 2:1, at a fixed
   price, so leave `aspect` and `model` out.

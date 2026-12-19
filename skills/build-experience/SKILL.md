@@ -1,6 +1,6 @@
 ---
 name: build-experience
-description: Build or change an OrchestrateXR Experience. Covers creating the draft, giving each scene a 360° backdrop, adding text cards, questions, hotspots and media, linking scenes, checking what blocks publishing, and publishing. Use when someone wants a new Experience or virtual tour, wants to add or reorder scenes, add a quiz, hotspots or a video to a scene, fix a failed publish, copy an Experience, or roll one back to an earlier version.
+description: Build or change an OrchestrateXR Experience. Covers creating the draft, giving each scene a 360° skybox or a panorama, adding text cards, questions, hotspots and media, linking scenes, checking what blocks publishing, and publishing. Use when someone wants a new Experience or virtual tour, wants to add or reorder scenes, add a quiz, hotspots or a video to a scene, fix a failed publish, copy an Experience, or roll one back to an earlier version.
 metadata:
   requires: authoring:experience
 ---
@@ -56,7 +56,7 @@ Every `list-`, `get-` and `validate-` tool here runs with
 
 ## Build a new Experience
 
-1. **Agree the plan.** Settle the name, the scenes and the backdrop for each,
+1. **Agree the plan.** Settle the name, the scenes and the skybox for each,
    what happens in each scene, how learners move between scenes, and how the
    Experience ends.
 2. **Create the draft.**
@@ -64,26 +64,34 @@ Every `list-`, `get-` and `validate-` tool here runs with
    It starts private, unpublished and empty. `visibility` is `private`,
    `public`, `unlisted` or `secret`. `thumbnail_asset_id` is the Preview
    Image shown on the Experience's card and in share previews. It must be an
-   image. Without one, the card shows the first scene's backdrop.
-3. **Find a skybox for each scene.**
+   image. Without one, the card shows the first scene's skybox (or its scene media).
+3. **Find media for each scene.**
    `list-assets-tool {search?, asset_type?, video_type?, state?, organization?}`.
    `asset_type` takes `image`, `video`, `audio` or `file`. A 360° video is
-   `video` with `video_type` `360_video` (or `180_video` for 180°). Use a
-   processed 360° image or video. When nothing fits, follow the `add-assets`
-   skill (`get-skill-tool {name: "add-assets"}`) to generate a 360° skybox,
-   import one from a link, or upload one.
+   `video` with `video_type` `360_video` (or `180_video` for 180°). A
+   processed 360° image or video is the scene's skybox. A flat video, a
+   photo, or a panorama wider than 2:1 works too: it plays on a layer instead
+   (see the next step). When nothing fits, follow the
+   `add-assets` skill (`get-skill-tool {name: "add-assets"}`) to generate an
+   image or a 360° skybox, import one from a link, or upload one.
 4. **Add the scenes.**
    `create-scene-tool {experience_id, skybox_asset_id, name, end_time?}`.
    This tool names the Experience `experience_id`. The first scene becomes
    the initial scene, where learners start. An image scene runs 30 seconds
    and a video scene runs as long as the video, and each ends by completing
-   the Experience. Create every scene before linking them, because a
-   go-to-scene action needs the target scene's id.
+   the Experience. Media that can't be a skybox makes a scene with no
+   skybox: the media is on a layer named "Scene media", behind every other
+   layer — a panorama layer (`display_type` 4): a flat video or photo on a
+   gently curved screen in front of the learner, a panorama around them. Create every
+   scene before linking them, because a go-to-scene action needs the target
+   scene's id.
 5. **Add the layers.**
    `add-layer-tool {scene_id, event_type, properties}`. Put every setting
    inside `properties`, and pass a question layer's questions or a hotspot
    layer's hotspots in the same call. Every hotspot needs a position and an
-   action.
+   action. To pin hotspots to things in a panorama or a picture, stick their
+   layer to it with `stick_to` and give each hotspot a `stuck_at` spot on it
+   instead of a position (see references/layers.md).
 6. **Link the scenes.** Use go-to-scene actions on hotspots or answers, or a
    scene's end action:
    `update-scene-tool {id, end_action}` with `{"type": 3, "scene_id": 42}`.
@@ -91,7 +99,7 @@ Every `list-`, `get-` and `validate-` tool here runs with
    Experience's id. It has no `experience_id` argument.
 8. **Explain the problems** by scene and layer name, then fix them (see
    below) and validate again until it returns `valid: true`. Fix its
-   `warnings` too (a scene that sits on its bare backdrop after its last
+   `warnings` too (a scene that sits on its bare skybox after its last
    layer, or a correct answer that's always in the same position) unless
    the author wants them that way.
 9. **Publish.** Restate the Experience's name, confirm, then
@@ -135,8 +143,33 @@ The problems quote editor buttons. Fix them with these tools instead:
 - **Remove a layer.** `delete-layer-tool {scene_id, layer_id}`. Restate the
   layer's name first.
 - **Change a scene.**
-  `update-scene-tool {id, name?, skybox_asset_id?, end_time?, end_action?, description?, show_in_scene_list?, allow_skipping?, mute_audio?}`.
-  It never touches layers.
+  `update-scene-tool {id, name?, skybox_asset_id?, no_skybox?, skybox_rotation?, ceiling_color?, floor_color?, end_time?, end_action?, description?, show_in_scene_list?, allow_skipping?, mute_audio?}`.
+  It never touches layers. `skybox_asset_id` takes only a 360° or 180°
+  image or video; `no_skybox: true` takes the skybox away.
+  `skybox_rotation` turns the skybox by that many degrees (0 up to 360),
+  bringing what was to the right round to the front; the initial view and
+  the layers stay put.
+  In a scene with no skybox, `ceiling_color` and `floor_color` (`#rrggbb`,
+  or null for the default) color everything above and below the horizon,
+  and fill the scene's thumbnail until it has a skybox or a panorama.
+- **Put a panorama in a scene** (a phone panorama, a wide generated image).
+  To make it the whole scene, confirm with the human, then
+  `update-scene-tool {id, no_skybox: true}` so nothing else surrounds the
+  learner. Then add it with `add-layer-tool` (`event_type` 6) and
+  `{asset_id, display_type: 4, start_time: 0, duration}`, the duration being
+  the scene's length. A panorama layer stands at a fixed distance in the
+  scene's front, measured from the heading its initial view opens on; pass
+  `panorama_position` "back", "left" or "right" to put it elsewhere, and add
+  one panorama per side to surround the learner. How far it wraps follows
+  from the picture's width and height. It curves round the learner unless
+  the human asks for it flat: then pass `curved: false`. A
+  new scene made with the panorama as its `skybox_asset_id` is set up this
+  way for you.
+- **Trim a video or audio layer.** `update-layer-tool` with
+  `{clip: {in, out}}` in seconds of the file; `out: null` plays to the end.
+  The layer's duration follows. The file isn't cut, and two layers using
+  the same file keep their own trims. A video scene's own trim is its
+  `start_time` and `end_time`.
 - **Reorder scenes or change where learners start.**
   `update-experience-tool {id, scene_order?, initial_scene_id?}`.
   `scene_order` must list every scene id exactly once.
@@ -156,7 +189,7 @@ The problems quote editor buttons. Fix them with these tools instead:
   an image asset. Find one with `list-assets-tool {asset_type: "image"}`, or
   make one with the `add-assets` skill and wait until it has finished
   generating. It applies at once, without publishing. Pass null to go back
-  to the first scene's backdrop.
+  to the first scene's skybox.
 - **Copy one.** `duplicate-experience-tool {organization?, id, new_name?}`
   makes a private, unpublished copy of every scene and layer. Pass
   `organization` when the person works in more than one. The copy can only

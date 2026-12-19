@@ -37,7 +37,7 @@ publishing. Pass the `questions` or `hotspots` list in the same call.
 | `duration` / `end_time` | How long it stays, or when it goes. Pass one; the other is computed. Both together must agree. `duration` may be null. |
 | `pause_playback` | Hold the scene's timeline while the layer is up. |
 | `can_be_skipped` | Let the learner skip a media layer that pauses playback. |
-| `mute_audio` | Mute a media layer's own sound (the editor's Media Volume). |
+| `mute_audio` | Mute a media layer's own sound (the editor's Mute Media Audio switch). |
 | `hide_captions` | `true` stops audio and video showing the asset's automatic captions. |
 | `asset_id` | The Asset a media layer plays or shows. `null` detaches it. |
 | `display_type` | Where the layer renders. See the next table. |
@@ -47,21 +47,24 @@ publishing. Pass the `questions` or `hotspots` list in the same call.
 | `background_color`, `button_color`, `button_label_color` | Card colors, as hex such as `#FF6600`. |
 | `position`, `rotation`, `scale` | Worldspace placement. `scale` is a vector `{X, Y, Z}` of multipliers. |
 | `sprite_mode` | Worldspace layers face the camera unless this is `false`. `rotation` only applies when it is `false`. |
+| `frame` | Worldspace media: `card` (default) or `none`, which drops the border and title strip. |
+| `clip` | Audio and video media: `{in, out}`, the part of the file to play, in seconds of the file. `out: null` plays to the end. Sets `duration` unless you pass one. |
 | `spatial` | Media with `display_type` 2: play the audio from `position`. |
 | `hotspots` | Hotspot layers: the full list, each existing hotspot with its `id`. Replaces the existing list. |
 | `hotspot_visibility` | Hotspot layers: `visible` or `hidden`. Hidden hotspots must be found by looking around. |
 | `always_show_labels` | Hotspot layers: show every hotspot's label. |
+| `stick_to` | Hotspot layers: the `id` of an image or video layer in the same scene shown as worldspace (1) or panorama (4). Each hotspot then keeps a spot on that picture and moves with it. `null` lets them go where they stand. |
 | `questions` | Question layers: the full list, each existing question with its `id` (answers are recorded against it). Replaces the existing list. |
 | `acknowledge_action` | Question layers only: an action that runs once the learner has answered and moved on (the editor's On Acknowledge). Any type but 7. `null` removes it. |
 
 `display_type` by layer type. Any other combination is refused:
 
-| Layer | 0 | 1 | 2 | 3 |
-| --- | --- | --- | --- | --- |
-| Text card | HUD card | worldspace | | |
-| Question | HUD card | worldspace | | answers as hotspots |
-| Media | HUD card | worldspace | hidden (audio only) | |
-| Hotspots | always 0 | | | |
+| Layer | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| Text card | HUD card | worldspace | | | |
+| Question | HUD card | worldspace | | answers as hotspots | |
+| Media | HUD card | worldspace | hidden (audio only) | | panorama |
+| Hotspots | always 0 | | | | |
 
 ### Placing things in the scene
 
@@ -87,6 +90,15 @@ action}`.
   refused. The default is `question`.
 - `action` says what clicking it does. A hotspot whose action type is 0, or
   that has no action, blocks publishing.
+
+In a layer with `stick_to`, a hotspot can give `stuck_at` instead of a
+position: `{"x": 0–1 across the picture from its left edge, "y": 0–1 up from
+its bottom}`. The hotspot stands just in front of that spot, and its saved
+`position` follows the picture. A hotspot sent with only a position takes the
+spot behind it, as the learner sees it from the middle, and keeps the size it
+appears at. A panorama's spots stop short of the margin its window hides.
+Sticking a layer to a picture that isn't in the scene, or giving `stuck_at`
+in a layer that isn't stuck, is refused.
 
 ## Questions
 
@@ -194,6 +206,39 @@ A video panel standing in the scene: `event_type` 6 with
 `{"display_type": 1, "asset_id": 77, "position": {"X": 0, "Y": 0, "Z": -3},
 "scale": {"X": 1, "Y": 1, "Z": 1}}`.
 
+A panorama wrapped around the learner, behind everything else, for a
+45-second scene. It has no position, rotation, scale or arc to set: it stands
+in the scene's front, measured from the heading the initial view opens on,
+and how far it wraps follows from the picture's width and height.
+
+```json
+{"scene_id": 41, "event_type": 6, "properties": {"name": "Loading dock", "asset_id": 91, "display_type": 4, "start_time": 0, "duration": 45}}
+```
+
+A second panorama behind the learner in the same scene:
+`{"asset_id": 92, "display_type": 4, "panorama_position": "back", "start_time": 0, "duration": 45}`.
+
+In a scene with a skybox, `"darken_skybox": true` dims the skybox while the
+panorama is showing, so the picture stands out against it.
+
+`"curved": false` makes a panorama flat: a screen 10 m tall and 10 m away,
+as wide as the picture's shape, with no curve. Leave it out to keep the
+curve, as every panorama has by default.
+
+Hotspots on the loading dock panorama, one on the door a third of the way
+across and one on the forklift near the right edge, the panorama's layer id
+being `"pano-1"`:
+
+```json
+{"scene_id": 41, "event_type": 5, "properties": {"name": "Dock hazards", "start_time": 0, "stick_to": "pano-1", "hotspots": [
+  {"name": "Door", "stuck_at": {"x": 0.33, "y": 0.45}, "icon": {"id": "door-open"}, "action": {"type": 3, "scene_id": 42}},
+  {"name": "Forklift", "stuck_at": {"x": 0.85, "y": 0.4}, "icon": {"id": "triangle-exclamation"}, "action": {"type": 6}}
+]}}
+```
+
+Part of a video, from 0:12 to 2:18:
+`{"asset_id": 77, "clip": {"in": 12, "out": 138}}`.
+
 Sound coming from a point in the scene: `event_type` 6 with
 `{"display_type": 2, "spatial": true, "asset_id": 78, "position": {"X": 3,
 "Y": 0, "Z": 0}}`, where asset 78 is audio.
@@ -214,4 +259,6 @@ runs 30 seconds unless its `end_time` was changed, and a video scene runs as
 long as the video. When the scene reaches its end, its end action runs, so a
 layer that starts after the scene's end never appears. Lengthen the scene
 with `update-scene-tool {id, end_time}` when layers need more time. Layers
-that pause playback hold the timeline until the learner moves on.
+that pause playback hold the timeline until the learner moves on. An audio
+or video layer's duration is its clip: trim it with `clip` rather than
+shortening `duration`.
