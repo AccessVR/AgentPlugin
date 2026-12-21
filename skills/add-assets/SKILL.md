@@ -1,6 +1,6 @@
 ---
 name: add-assets
-description: Get images, panoramas, 360° skyboxes, video, audio and documents into the OrchestrateXR asset library. Covers uploading a file from the chat or computer, importing one from a public link, generating an AI image, a panorama or a 360° skybox, generating a short AI video from a prompt or an image, generating narration (text-to-speech voiceover audio) from a script, and generating a Replica video from a script. Use when someone needs a scene skybox or panorama, a voiceover or any media file, wants to find an asset, check that it finished processing, share it, see where it is used, or recycle it.
+description: Get images, panoramas, 360° skyboxes, video, audio and documents into the OrchestrateXR asset library. Covers uploading a file from the chat or computer, importing one from a public link, generating an AI image, a panorama or a 360° skybox, generating a short AI video from a prompt or an image, enhancing a flat video to a sharper 4K copy, generating narration (text-to-speech voiceover audio) from a script, and generating a Replica video from a script. Use when someone needs a scene skybox or panorama, a voiceover or any media file, wants to find an asset, check that it finished processing, share it, see where it is used, or recycle it.
 metadata:
   requires: authoring:asset
 ---
@@ -145,16 +145,18 @@ Experience that uses it. `failure_reason` says why processing failed, and
    asset into the places that used the old one. If it fails a second time,
    offer the person a support ticket instead of retrying again.
 
-## Generate an image, a panorama, a 360° skybox, a video, narration or a Replica video
+## Generate an image, a panorama, a 360° skybox, a video, narration or a Replica video, or enhance a video
 
 `generate-asset-image-tool` makes flat images, including 21:9 panoramas, and
 360° images for scene skyboxes. A panorama is a wide flat image, not a
 360° one: when someone asks for a panorama, or a panoramic version of an
 image, make it at `aspect: "21:9"`. `generate-asset-video-tool` makes a
 short video from a prompt, optionally starting from a library image.
+`enhance-asset-video-tool` makes a sharper copy of a `2D_video` up to 4K,
+after `estimate-video-enhancement-tool` gives its cost.
 `generate-narration-tool` reads a script aloud in a Voice and saves it as an
 audio asset. `generate-replica-video-tool` makes a talking-head video of a
-Replica reading a script. All four spend tokens, take a while, and are
+Replica reading a script. All five spend tokens, take a while, and are
 checked with `get-asset-generation-status-tool`, which reports done only
 once the asset is `processed`. Read `references/generation.md` before
 calling any of them.

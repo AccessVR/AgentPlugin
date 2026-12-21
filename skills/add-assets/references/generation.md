@@ -1,4 +1,4 @@
-# Generating images, videos, narration and Replica videos
+# Generating images, videos, narration and Replica videos, and enhancing videos
 
 All four spend the organization's tokens. Confirm before every call, restating
 what will be made and that it spends tokens. The balance is in
@@ -104,6 +104,32 @@ Then `get-asset-generation-status-tool {ids}` with the returned `id`, every
 30 seconds or so, until `all_done`. A video takes several minutes, and a long
 one more. A failed video releases its tokens; read `failure_reason` before
 trying again.
+
+## Enhance a video
+
+Enhancing makes a sharper, larger copy of a flat video already in the
+library: a blurry 720p screen recording, a 1080p clip that looks soft on a
+big screen. The copy is a new `video` asset up to 4K (3840 × 2160, or
+2160 × 3840 upright), named after the original with "(Enhanced)" added. The
+original is left as it is.
+
+Only a video whose `video_type` is `2D_video` can be enhanced. Don't offer it
+for `360_video`, `180_video` or any 3D type: it can't be done, and the tools
+refuse. A video already 4K or close to it, or longer than 60 minutes, is
+refused too.
+
+1. `estimate-video-enhancement-tool {asset_id}` says whether the video can be
+   enhanced and, if so, the size it goes `from` and `to` and the `tokens` it
+   costs. When `enhanceable` is false, tell the person the `problem` and stop.
+2. State the size it goes from and to and the token cost, and get a yes.
+3. `enhance-asset-video-tool {organization?, asset_id}` starts it and returns
+   the copy's `id` and the `tokens_reserved`.
+4. `get-asset-generation-status-tool {ids}` with that `id`, every minute or
+   so, until `all_done`. A short clip takes several minutes; a long video can
+   take an hour or more. A failed copy releases its tokens.
+
+To use the copy, put it in place of the original wherever the person wants
+it: a scene's media, a layer, a Guide. Nothing is swapped automatically.
 
 ## Generate narration
 
