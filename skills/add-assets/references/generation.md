@@ -113,6 +113,9 @@ big screen. The copy is a new `video` asset up to 4K (3840 × 2160, or
 2160 × 3840 upright), named after the original with "(Enhanced)" added. The
 original is left as it is.
 
+It works only in an organization that has Video Enhancement turned on; the
+tools say so when it doesn't, and there is no setting the person can change.
+
 Only a video whose `video_type` is `2D_video` can be enhanced. Don't offer it
 for `360_video`, `180_video` or any 3D type: it can't be done, and the tools
 refuse. A video already 4K or close to it, or longer than 60 minutes, is
