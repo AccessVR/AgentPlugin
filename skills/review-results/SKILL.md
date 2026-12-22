@@ -200,7 +200,8 @@ report that `failed`:
    `get-conversation-tool {id}`; the newest report is first.
 
 The earlier reports stay, and a Session keeps the report written when its run
-ended. Only Org Admins and Training Directors can do this.
+ended. Only the organization's Org Admins and Training Directors can do this,
+and OrchestrateXR support staff who have joined it.
 
 ## Summaries and reports
 
