@@ -97,10 +97,12 @@ version of each item, so point out any item that has never been published.
   before it answers, so a long pause doesn't end their turn. Leave it off on
   the debrief Character, which speaks the learner's own language.
 - The debrief Character is given a record of what the learner did: transcripts
-  of Character and Thread items, the scores from their reports, and the scenes,
-  hotspots, answers and score of Experience items. A debrief part way through covers the items finished since
-  the learner's last debrief, and the closing debrief covers them all. So its `conversational_context` should say how to
-  run the debrief, not describe what happened or say it can't see results.
+  of Character and Thread items, the scores from their reports, the scenes,
+  hotspots, answers and score of Experience items, and the transcripts of video
+  and audio Assets the learner opened. A debrief part way through covers the
+  items finished since the learner's last debrief, and the closing debrief
+  covers them all. So its `conversational_context` should say how to run the
+  debrief, not describe what happened or say it can't see results.
 
 Change settings later with
 `update-course-tool {id, name?, visibility?, due_date_mode?, due_date?, due_days_after_enrollment?, self_enrollment_enabled?, debrief_enabled?, debrief_character_id?, debrief_remembers_conversations?, debrief_recalls_direct_conversations?, daily_call_enabled?, daily_call_character_id?, daily_call_remembers_conversations?, daily_call_recalls_direct_conversations?, language?, thumbnail_asset_id?}`.
