@@ -55,7 +55,14 @@ version of each item, so point out any item that has never been published.
   `relative` (send `due_days_after_enrollment`, at least 1). Use `relative`
   when people join on a rolling basis.
 - `self_enrollment_enabled` is on unless you turn it off. Off means only
-  administrators enroll learners.
+  administrators enroll learners. Either way, a person can only be enrolled in
+  a Course that an organization they belong to built or bought.
+- `enrollment_required: false` (**Enrollment Required**) opens the Course to
+  people who never enroll: anyone who can reach it opens its unlocked items and
+  talks with its debrief Character at any time. Only OrchestrateXR support staff
+  can set it. When the Course is `unlisted` or `public`, the update and publish
+  tools answer with `warnings` naming what would stop a visitor or use the
+  organization's Minutes. Relay them before publishing.
 - A debrief needs a Character: set `debrief_enabled` and
   `debrief_character_id` (from `list-characters-tool`). Do this before
   turning on a debrief after an individual item.
